@@ -16,9 +16,9 @@ import {
   Title,
 } from '@mantine/core';
 import { UseFormReturnType, isEmail, isNotEmpty, useForm } from '@mantine/form';
+import { Turnstile, TurnstileInstance } from '@marsidev/react-turnstile';
 import { IconInfoCircle } from '@tabler/icons-react';
-import { useState } from 'react';
-import { GoogleReCaptchaProvider, useGoogleReCaptcha } from 'react-google-recaptcha-v3';
+import { useRef, useState } from 'react';
 import { ContactIconsList } from './icons';
 import classes from './index.module.css';
 
@@ -43,17 +43,23 @@ function ContactForm({
   setMessageSending: (value: boolean) => void;
   setMessageSent: (value: boolean) => void;
 }) {
-  const { executeRecaptcha } = useGoogleReCaptcha();
+  const turnstileRef = useRef<TurnstileInstance | null>(null);
 
   const handleSubmit = async () => {
-    if (!executeRecaptcha) {
+    if (!turnstileRef.current) {
       setMessageSending(false);
       setMessageSent(false);
       return;
     }
 
-    const token = await executeRecaptcha('contact_form');
+    const token = await turnstileRef.current.getResponse();
+    if (!token) {
+      setMessageSending(false);
+      setMessageSent(false);
+      return;
+    }
     onSubmit(token);
+    turnstileRef.current.reset();
   };
 
   return (
@@ -89,16 +95,16 @@ function ContactForm({
         classNames={{ input: classes.input, label: classes.inputLabel }}
         {...form.getInputProps('message')}
       />
+      <Turnstile siteKey="0x4AAAAAAEdGRuPLOOZ6TNRP" ref={turnstileRef} />
       <Text c="dimmed" fz="xs" mt="xs">
-        This site is protected by reCAPTCHA and the Google{' '}
-        <Anchor href="https://policies.google.com/privacy" fz="xs" c="bn-blue">
-          Privacy Policy
+        This site is protected by Cloudflare Turnstile.{' '}
+        <Anchor
+          href="https://www.cloudflare.com/en-gb/turnstile-privacy-policy/"
+          fz="xs"
+          c="bn-blue"
+        >
+          Cloudflare's Turnstile Privacy Addendum
         </Anchor>{' '}
-        and{' '}
-        <Anchor href="https://policies.google.com/terms" fz="xs" c="bn-blue">
-          Terms of Service
-        </Anchor>{' '}
-        apply.
       </Text>
       <Group justify="flex-end" mt="md">
         <Button
@@ -150,7 +156,7 @@ export default function Contact() {
   const handleSubmit = async (token: string) => {
     try {
       setMessageSending(true);
-      const payload = { ...form.values, 'g-recaptcha-response': token };
+      const payload = { ...form.values, 'cf-turnstile-response': token };
       const response = await fetch('https://webemail.bennynguyen.dev/send', {
         method: 'POST',
         headers: {
@@ -167,38 +173,36 @@ export default function Contact() {
   };
 
   return (
-    <GoogleReCaptchaProvider reCaptchaKey="6LcaPGMrAAAAADZ3P5tQ8DE2VS8Dfom4voqZj4Ui">
-      <Container id="contact">
-        <Divider my="xl" />
-        <Center mb="xl">
-          <Flex direction="column" align="center">
-            <Title order={1} ta="center">
-              Interested in collaborating with me?
-            </Title>
-            <Text c="dimmed" mt="md" ta="center">
-              I'm always open to new opportunities and collaborations. Feel free to contact me!
+    <Container id="contact">
+      <Divider my="xl" />
+      <Center mb="xl">
+        <Flex direction="column" align="center">
+          <Title order={1} ta="center">
+            Interested in collaborating with me?
+          </Title>
+          <Text c="dimmed" mt="md" ta="center">
+            I'm always open to new opportunities and collaborations. Feel free to contact me!
+          </Text>
+        </Flex>
+      </Center>
+      <Paper shadow="md" radius="lg">
+        <Box className={classes.wrapper}>
+          <Box className={classes.contacts}>
+            <Text fz="xl" fw={700} className={classes.title}>
+              Contact information
             </Text>
-          </Flex>
-        </Center>
-        <Paper shadow="md" radius="lg">
-          <Box className={classes.wrapper}>
-            <Box className={classes.contacts}>
-              <Text fz="xl" fw={700} className={classes.title}>
-                Contact information
-              </Text>
-              <ContactIconsList />
-            </Box>
-            <ContactForm
-              onSubmit={handleSubmit}
-              messageSent={messageSent}
-              messageSending={messageSending}
-              form={form}
-              setMessageSending={setMessageSending}
-              setMessageSent={setMessageSent}
-            />
+            <ContactIconsList />
           </Box>
-        </Paper>
-      </Container>
-    </GoogleReCaptchaProvider>
+          <ContactForm
+            onSubmit={handleSubmit}
+            messageSent={messageSent}
+            messageSending={messageSending}
+            form={form}
+            setMessageSending={setMessageSending}
+            setMessageSent={setMessageSent}
+          />
+        </Box>
+      </Paper>
+    </Container>
   );
 }
