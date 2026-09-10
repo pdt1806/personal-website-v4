@@ -158,14 +158,13 @@ export default function Technologies() {
                     <Text key={technologiesList[index]} mb="sm">
                       {technologiesList[index]}
                     </Text>
-                    <Flex gap="sm">
+                    <Flex gap="sm" align="center">
                       {section.map((technology) => (
                         <Tooltip key={technology.name} label={technology.name}>
                           <Image
                             src={`icons/tech/${technology.icon ?? technology.name.toLowerCase()}.svg`}
                             alt={technology.name}
-                            height={28}
-                            width={28}
+                            style={{ width: 28, height: 'max-content' }}
                           />
                         </Tooltip>
                       ))}
