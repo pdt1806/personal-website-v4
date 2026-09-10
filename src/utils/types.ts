@@ -9,5 +9,8 @@ export interface WorkType {
   img: string;
   source: string;
   url: string;
-  collaborators?: string[];
+  collaborators?: {
+    name: string;
+    link: string;
+  }[];
 }

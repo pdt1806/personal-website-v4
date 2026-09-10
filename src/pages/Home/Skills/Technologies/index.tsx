@@ -9,15 +9,14 @@ const frontEndDevelopment: TechnologiesType[] = [
     name: 'React',
   },
   {
-    name: 'TypeScript',
+    name: 'Vite',
   },
   {
-    name: 'Vite',
+    name: 'TypeScript',
   },
   {
     name: 'Mantine',
   },
-
   {
     name: 'Flutter',
   },
@@ -31,21 +30,37 @@ const backEndDevelopment: TechnologiesType[] = [
     name: 'Node.js',
     icon: 'nodejs',
   },
-  {
-    name: 'npm',
-  },
+  // {
+  //   name: 'npm',
+  // },
   {
     name: 'Bun',
+  },
+  {
+    name: 'TypeScript',
+  },
+  {
+    name: 'Express.js',
+    icon: 'express-js',
   },
   {
     name: 'Python',
   },
   {
-    name: 'JavaScript',
+    name: 'FastAPI',
+  },
+  {
+    name: 'Docker',
   },
 ];
 
 const webAndNet: TechnologiesType[] = [
+  {
+    name: 'Cloudflare',
+  },
+  {
+    name: 'PocketBase',
+  },
   {
     name: 'Raspberry Pi',
     icon: 'raspberry-pi',
@@ -53,31 +68,23 @@ const webAndNet: TechnologiesType[] = [
   {
     name: 'NGINX',
   },
-  {
-    name: 'PocketBase',
-  },
-  {
-    name: 'Cloudflare',
-  },
 ];
 
 const design: TechnologiesType[] = [
   {
-    name: 'Microsoft Powerpoint',
-    icon: 'powerpoint',
-  },
-
-  {
     name: 'Adobe Photoshop',
     icon: 'photoshop',
   },
-
   {
     name: 'Adobe Illustrator',
     icon: 'illustrator',
   },
   {
     name: 'Figma',
+  },
+  {
+    name: 'Microsoft Powerpoint',
+    icon: 'powerpoint',
   },
   {
     name: 'Wondershare Filmora',

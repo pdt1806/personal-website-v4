@@ -26,7 +26,7 @@ function ContactIcon({ icon: Icon, title, description, ...others }: ContactIconP
 
 const mapData = [
   { title: 'Email', description: 'me@bennynguyen.dev', icon: IconAt },
-  { title: 'Based in', description: 'Antelope, California', icon: IconLocation },
+  { title: 'Based in', description: 'Davis, California', icon: IconLocation },
 ];
 
 export function ContactIconsList() {

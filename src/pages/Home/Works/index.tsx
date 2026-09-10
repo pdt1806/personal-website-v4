@@ -27,26 +27,19 @@ const worksLayout = [
         source: 'https://github.com/pdt1806/autodisconnect',
         url: 'https://github.com/pdt1806/AutoDisconnect/releases/',
       },
-      // {
-      //   title: "benny's public library",
-      //   description:
-      //     'An HTTP file server that serves files from a directory, except I made it public so that I can share files with everyone over the Internet.',
-      //   img: 'images/works/public.webp',
-      //   source: 'https://github.com/pdt1806/public',
-      //   url: 'https://public.bennynguyen.dev/',
-      // },
       {
-        title: 'College Bank Clicker',
-        description: 'A parody clicker game about the College Board AP exams.',
-        img: 'images/works/college-bank-clicker.webp',
-        source: 'https://github.com/pdt1806/college-bank-clicker',
-        url: 'https://collegebank.click',
+        title: 'LockInTube',
+        description:
+          "A simple extension that eliminates YouTube's distractions so you can stay focused and get things done.",
+        img: 'images/works/lockintube.webp',
+        source: 'https://github.com/pdt1806/LockInTube',
+        url: 'https://chromewebstore.google.com/detail/lockintube/amchdicjmdkjbhdommbjncliokefbcnp',
       },
     ],
   },
   {
     title: 'Collaborative Projects',
-    description: 'Works wherein I have actively engaged with other skilled programmers.',
+    description: 'Works wherein I have actively engaged with other skilled programmers/creators.',
     works: [
       {
         title: 'Emochoice Web Store',
@@ -54,7 +47,15 @@ const worksLayout = [
         img: 'images/works/emochoice.webp',
         source: 'https://github.com/tobycm/emochoice',
         url: 'https://emochoice.ca/',
-        collaborators: ['tobycm'],
+        collaborators: [{ name: 'Toby Cm', link: 'https://tobycm.dev' }],
+      },
+      {
+        title: 'College Bank Clicker',
+        description: 'A parody clicker game about the College Board AP exams.',
+        img: 'images/works/college-bank-clicker.webp',
+        source: 'https://github.com/pdt1806/college-bank-clicker',
+        url: 'https://collegebank.click',
+        collaborators: [{ name: 'Sammie Vizcarra', link: 'https://www.linkedin.com/in/sidesili/' }],
       },
     ],
   },

@@ -15,7 +15,10 @@ export function WorksBox({
   img: string;
   source: string;
   url: string;
-  collaborators?: string[];
+  collaborators?: {
+    name: string;
+    link: string;
+  }[];
 }) {
   return (
     <Card radius="md" className={classes.card} mb="lg">
@@ -41,8 +44,8 @@ export function WorksBox({
             In collaboration with{' '}
             {collaborators.map((collaborator, index) => (
               <span key={index}>
-                <Link to={`https://github.com/${collaborator}`} style={{ color: 'white' }}>
-                  @{collaborator}
+                <Link to={collaborator.link} style={{ color: 'white' }}>
+                  {collaborator.name}
                 </Link>
                 {index !== collaborators.length - 1 && ', '}
               </span>
