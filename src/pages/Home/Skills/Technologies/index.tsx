@@ -105,7 +105,7 @@ export default function Technologies() {
   return (
     <div className={classes.wrapper}>
       <Container size="lg">
-        <Grid gutter={75}>
+        <Grid gap={75}>
           <Grid.Col
             span={{ base: 12, md: 6 }}
             style={{

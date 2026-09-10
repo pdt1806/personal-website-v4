@@ -98,7 +98,7 @@ export default function Education() {
           >
             {schoolComponents[1]}
           </Box>
-          <Grid gutter="md">
+          <Grid gap="md">
             <Grid.Col>
               <Flex h={TERTIARY_COL_HEIGHT} direction="column" align="center" justify="center">
                 <Title order={2}>Schools in Vietnam</Title>

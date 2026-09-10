@@ -1,6 +1,7 @@
 import { Box, Button, Flex, Image, Modal, Text, Title } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import { Link } from 'react-router-dom';
+import { JSX } from 'react/jsx-runtime';
 
 export default function ModalNoti(): {
   element: JSX.Element;

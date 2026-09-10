@@ -15,18 +15,13 @@ import {
   Textarea,
   Title,
 } from '@mantine/core';
-import { UseFormReturnType, isEmail, isNotEmpty, useForm } from '@mantine/form';
+import { isEmail, isNotEmpty, useForm } from '@mantine/form';
 import { Turnstile, TurnstileInstance } from '@marsidev/react-turnstile';
 import { IconInfoCircle } from '@tabler/icons-react';
 import { useRef, useState } from 'react';
+import { ContactFormType } from '../../../utils/types';
 import { ContactIconsList } from './icons';
 import classes from './index.module.css';
-
-type ContactFormValues = {
-  email: string;
-  fullName: string;
-  message: string;
-};
 
 function ContactForm({
   onSubmit,
@@ -39,7 +34,7 @@ function ContactForm({
   onSubmit: (token: string) => void;
   messageSent: boolean | null;
   messageSending: boolean;
-  form: UseFormReturnType<ContactFormValues, (values: ContactFormValues) => ContactFormValues>;
+  form: ContactFormType;
   setMessageSending: (value: boolean) => void;
   setMessageSent: (value: boolean) => void;
 }) {
@@ -148,7 +143,7 @@ export default function Contact() {
       fullName: isNotEmpty('Enter your name.'),
       message: isNotEmpty('Enter your message.'),
     },
-  });
+  }) as ContactFormType;
 
   const [messageSending, setMessageSending] = useState(false);
   const [messageSent, setMessageSent] = useState<boolean | null>(null);
