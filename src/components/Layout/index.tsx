@@ -1,29 +1,13 @@
 import { Box } from '@mantine/core';
-import { useEffect } from 'react';
-import { Outlet, ScrollRestoration } from 'react-router-dom';
 import Footer from '../Footer';
 import { Header } from '../Header';
-import ModalNoti from '../ModalNoti';
 
-const Layout = () => {
-  const modalNoti = ModalNoti();
-
-  useEffect(() => {
-    modalNoti.checkTimeout(2, 5000);
-  }, []);
-
+export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      {/* {modalNoti.element} */}
-      <ScrollRestoration />
       <Header />
-      {/* <HeaderNoti /> */}
-      <Box style={{ overflowX: 'hidden' }}>
-        <Outlet />
-      </Box>
+      <Box style={{ overflowX: 'hidden' }}>{children}</Box>
       <Footer />
     </>
   );
-};
-
-export default Layout;
+}

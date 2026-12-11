@@ -7,7 +7,7 @@ export default function MyBackgroundCard({ desc, index }: { desc: string; index:
       <div
         className={classes.image}
         style={{
-          backgroundImage: `url(images/components/aboutme-bg-${index + 1}.webp)`,
+          backgroundImage: `url(/images/components/aboutme-bg-${index + 1}.webp)`,
           backgroundPosition: 'center',
           backgroundSize: 'cover',
           backgroundRepeat: 'no-repeat',

@@ -1,5 +1,5 @@
 module.exports = {
-  ignorePatterns: ['.eslintrc.cjs', 'vite.config.mjs', 'postcss.config.cjs'],
+  ignorePatterns: ['.eslintrc.cjs', 'next.config.mjs', 'postcss.config.cjs', '.next'],
   extends: ['mantine', 'eslint:recommended', 'plugin:@typescript-eslint/recommended'],
   parserOptions: {
     project: './tsconfig.json',

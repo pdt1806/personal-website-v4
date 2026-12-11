@@ -1,3 +1,5 @@
+'use client';
+
 import { Container, Group, Text, rem } from '@mantine/core';
 import { useEffect, useState } from 'react';
 import { getUTCOffset } from '../../utils';
@@ -6,6 +8,7 @@ import classes from './index.module.css';
 
 export default function Footer() {
   const [time, setTime] = useState<string>('');
+  const [utcOffset, setUtcOffset] = useState<string>('');
 
   useEffect(() => {
     const update = () => {
@@ -13,10 +16,10 @@ export default function Footer() {
         timeZone: 'America/Los_Angeles',
         hour: 'numeric',
         minute: '2-digit',
-        // second: '2-digit',
         hour12: true,
       });
       setTime(now);
+      setUtcOffset(getUTCOffset('America/Los_Angeles'));
     };
 
     update();
@@ -31,7 +34,7 @@ export default function Footer() {
         <div className={classes.logo}>
           <Group mb="sm">
             <img
-              src="icons/webIcon.svg"
+              src="/icons/webIcon.svg"
               alt="Logo"
               width={30}
               height={30}
@@ -65,14 +68,14 @@ export default function Footer() {
             <Text className={classes.title} mb="sm">
               Local time
             </Text>
-            <Text size="sm" c="dimmed">
-              {time} ({getUTCOffset('America/Los_Angeles')})
+            <Text size="sm" c="dimmed" suppressHydrationWarning>
+              {time ? `${time} (${utcOffset})` : 'Davis, CA'}
             </Text>
           </div>
         </div>
       </Container>
       <Container className={classes.afterFooter}>
-        <Text c="dimmed" size="sm">
+        <Text c="dimmed" size="sm" suppressHydrationWarning>
           © {new Date().getFullYear()} Benny Nguyen. All rights reserved.
         </Text>
 

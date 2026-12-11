@@ -1,6 +1,4 @@
-import { Box, Grid, Group, Image, Text, Title, rem } from '@mantine/core';
-
-import { postLoading } from '../../utils';
+import { Box, Grid, GridCol, Group, Image, Text, Title, rem } from '@mantine/core';
 import SocialLinks from '../SocialLinks';
 import classes from './index.module.css';
 
@@ -8,8 +6,8 @@ export function HeroHeader() {
   return (
     <Box>
       <Grid>
-        <Grid.Col span={{ base: 0, md: 0.5 }} />
-        <Grid.Col
+        <GridCol span={{ base: 0, md: 0.5 }} />
+        <GridCol
           span={{ base: 12, md: 6.5 }}
           style={{
             display: 'flex',
@@ -47,17 +45,15 @@ export function HeroHeader() {
               />
             </Group>
           </div>
-        </Grid.Col>
-        <Grid.Col span={{ base: 12, md: 5 }}>
+        </GridCol>
+        <GridCol span={{ base: 12, md: 5 }}>
           <Image
             src="/images/2026-me.webp"
             alt="Benny Nguyen"
             className={classes.image}
-            // @ts-expect-error: intentional attribute
-            fetchpriority="high"
-            onLoad={postLoading}
+            fetchPriority="high"
           />
-        </Grid.Col>
+        </GridCol>
       </Grid>
     </Box>
   );

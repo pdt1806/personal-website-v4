@@ -1,5 +1,4 @@
 import { Button, Card, Group, Overlay, Text, Title } from '@mantine/core';
-import { Link } from 'react-router-dom';
 import classes from './index.module.css';
 
 export function WorksBox({
@@ -44,19 +43,40 @@ export function WorksBox({
             In collaboration with{' '}
             {collaborators.map((collaborator, index) => (
               <span key={index}>
-                <Link to={collaborator.link} style={{ color: 'white' }}>
+                <a
+                  href={collaborator.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: 'white' }}
+                >
                   {collaborator.name}
-                </Link>
+                </a>
                 {index !== collaborators.length - 1 && ', '}
               </span>
             ))}
           </Text>
         )}
         <Group className={classes.action}>
-          <Button c="white" color="black" size="xs" component={Link} to={source}>
+          <Button
+            c="white"
+            color="black"
+            size="xs"
+            component="a"
+            href={source}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Source code
           </Button>
-          <Button variant="white" color="dark" size="xs" component={Link} to={url}>
+          <Button
+            variant="white"
+            color="dark"
+            size="xs"
+            component="a"
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Visit
           </Button>
         </Group>

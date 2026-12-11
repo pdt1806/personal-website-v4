@@ -1,7 +1,8 @@
+'use client';
+
 import { Box, Button, Flex, Group, Text, Title } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
 import { IconHeart, IconX } from '@tabler/icons-react';
-import { Link } from 'react-router-dom';
 
 export default function HeaderNoti() {
   const isMobile = useMediaQuery('(max-width: 48em)');
@@ -33,9 +34,10 @@ export default function HeaderNoti() {
           color="white"
           variant="light"
           size="lg"
-          component={Link}
-          to="https://app.schoolfundr.org/fund/antelopechoir/nmcDH"
+          component="a"
+          href="https://app.schoolfundr.org/fund/antelopechoir/nmcDH"
           target="_blank"
+          rel="noopener noreferrer"
         >
           Support us!
         </Button>
