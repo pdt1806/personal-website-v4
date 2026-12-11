@@ -1,5 +1,4 @@
 import { ActionIcon } from '@mantine/core';
-import { Link } from 'react-router-dom';
 import { socialLinks } from '../../utils';
 
 export default function SocialLinks({
@@ -23,8 +22,10 @@ export default function SocialLinks({
       aria-label={link.name}
       size={size}
       variant={variant}
-      component={Link}
-      to={link.to}
+      component="a"
+      href={link.to}
+      target="_blank"
+      rel="noopener noreferrer"
       c={color}
       color={color}
       className={className}

@@ -1,3 +1,5 @@
+'use client';
+
 import { Card, Text, Title } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
 import classes from './index.module.css';
@@ -16,7 +18,7 @@ export default function OtherAspectsCard({
       <div
         className={classes.image}
         style={{
-          backgroundImage: `url(images/components/other-aspects-${index + 1}.webp)`,
+          backgroundImage: `url(/images/components/other-aspects-${index + 1}.webp)`,
           backgroundPosition: 'center',
           backgroundSize: 'cover',
           backgroundRepeat: 'no-repeat',

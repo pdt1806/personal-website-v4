@@ -1,21 +1,24 @@
+'use client';
+
 import { Box, Burger, Button, Divider, Drawer, Group, ScrollArea, Text, rem } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
-import { useNavigate } from 'react-router-dom';
+import { usePathname, useRouter } from 'next/navigation';
 import { scrollToSection } from '../../utils';
 import Brand from '../Brand';
 import classes from './index.module.css';
 
 export function Header() {
   const [drawerOpened, { toggle: toggleDrawer, close: closeDrawer }] = useDisclosure(false);
-
-  const navigate = useNavigate();
+  const router = useRouter();
+  const pathname = usePathname();
 
   const scrollAndCloseDrawer = (id: string) => {
-    navigate('/');
-    setTimeout(() => {
-      closeDrawer();
+    closeDrawer();
+    if (pathname === '/') {
       scrollToSection(id);
-    }, 10);
+    } else {
+      router.push(`/#${id}`);
+    }
   };
 
   const links = (
@@ -43,7 +46,7 @@ export function Header() {
       className={classes.link}
       onClick={() => {
         closeDrawer();
-        navigate('/more');
+        router.push('/more');
       }}
     >
       More about me

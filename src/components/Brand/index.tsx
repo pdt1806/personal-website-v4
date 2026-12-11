@@ -1,20 +1,22 @@
+'use client';
+
 import { Group, Title } from '@mantine/core';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 
 export default function Brand({ closeDrawer }: { closeDrawer: () => void }) {
-  const navigate = useNavigate();
+  const router = useRouter();
 
   return (
     <Group
       w="max-content"
       onClick={() => {
         closeDrawer();
-        navigate('/');
+        router.push('/');
       }}
       style={{ textDecoration: 'none', color: 'inherit', cursor: 'pointer' }}
     >
       <img
-        src="icons/webIcon.svg"
+        src="/icons/webIcon.svg"
         alt="Logo"
         width={30}
         height={30}

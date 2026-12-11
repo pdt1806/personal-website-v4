@@ -1,6 +1,7 @@
+'use client';
+
 import { Box, Button, Flex, Image, Modal, Text, Title } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
-import { Link } from 'react-router-dom';
 import { JSX } from 'react/jsx-runtime';
 
 export default function ModalNoti(): {
@@ -45,7 +46,7 @@ export default function ModalNoti(): {
         <Flex direction={{ base: 'column', md: 'row' }} align="center">
           <Image
             mx="auto"
-            src="images/f24-choir-poster.webp"
+            src="/images/f24-choir-poster.webp"
             w={{ base: 250, xs: 300, lg: 350 }}
             alt="Choir Concert in Antelope!"
             radius="md"
@@ -73,9 +74,10 @@ export default function ModalNoti(): {
               color="indigo"
               size="lg"
               mt="lg"
-              component={Link}
-              to="https://gofan.co/app/school/CA68179?activity=Performing%20Arts"
+              component="a"
+              href="https://gofan.co/app/school/CA68179?activity=Performing%20Arts"
               target="_blank"
+              rel="noopener noreferrer"
             >
               Buy your tickets now!
             </Button>
