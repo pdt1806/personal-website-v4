@@ -1,0 +1,77 @@
+.titleLink {
+  position: relative;
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 2px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 250ms ease;
+  }
+
+  @mixin hover {
+    &::after {
+      transform: scaleX(1);
+    }
+  }
+}
+
+.card {
+  height: rem(360px);
+  background-size: cover;
+  background-position: center;
+
+  @mixin hover {
+    & .image {
+      transform: scale(1.03);
+    }
+  }
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  transition: transform 500ms ease;
+}
+
+.content {
+  position: absolute;
+  inset: 0;
+  padding: var(--mantine-spacing-xl);
+  z-index: 1;
+}
+
+.action {
+  position: absolute;
+  bottom: var(--mantine-spacing-xl);
+  right: var(--mantine-spacing-xl);
+}
+
+.title {
+  color: var(--mantine-color-white);
+  margin-bottom: calc(var(--mantine-spacing-xs) / 2);
+}
+
+.description {
+  color: var(--mantine-color-white);
+  max-width: rem(320px);
+}
+
+.overlay {
+  background-color: transparent;
+  background-image: linear-gradient(
+    105deg,
+    #000000 20%,
+    #312f2f 50%,
+    var(--mantine-color-gray-5) 100%
+  );
+}

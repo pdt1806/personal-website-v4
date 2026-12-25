@@ -1,0 +1,80 @@
+@import '@mantine/core/styles.css';
+@import '@mantine/carousel/styles.css';
+@import 'aos/dist/aos.css';
+
+body {
+  background-color: #f6f8fb;
+  background-image:
+    radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px),
+    radial-gradient(60% 35% at 12% 0%, rgba(49, 166, 220, 0.06) 0%, transparent 65%),
+    radial-gradient(50% 30% at 88% 15%, rgba(99, 102, 241, 0.04) 0%, transparent 65%);
+  background-size:
+    24px 24px,
+    100% 100%,
+    100% 100%;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition-old(.page-exit) {
+  animation:
+    150ms ease-out both page-fade reverse,
+    150ms ease-out both page-slide-exit;
+}
+
+::view-transition-new(.page-enter) {
+  animation:
+    220ms ease-out 100ms both page-fade,
+    260ms ease-out both page-slide-enter;
+}
+
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes page-slide-enter {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes page-slide-exit {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

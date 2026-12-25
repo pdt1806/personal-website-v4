@@ -115,4 +115,3 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
     return jsonResponse({ error: 'Internal Server Error' }, 500);
   }
 }
-

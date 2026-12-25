@@ -1,5 +1,23 @@
 import { ActionIcon } from '@mantine/core';
-import { socialLinks } from '../../utils';
+import { IconBrandGithub, IconBrandInstagram, IconBrandLinkedin } from '@tabler/icons-react';
+
+const socialLinks = [
+  {
+    icon: IconBrandGithub,
+    name: 'GitHub',
+    to: 'https://github.com/pdt1806',
+  },
+  {
+    icon: IconBrandLinkedin,
+    name: 'LinkedIn',
+    to: 'https://linkedin.com/in/benny-nguyen-dev/',
+  },
+  {
+    icon: IconBrandInstagram,
+    name: 'Instagram',
+    to: 'https://instagram.com/benny_ng08',
+  },
+];
 
 export default function SocialLinks({
   color,
@@ -8,12 +26,14 @@ export default function SocialLinks({
   style,
   page,
   className,
+  stroke,
 }: {
   color: string;
   size: number | string;
   variant: string;
   style?: React.CSSProperties;
   page: string;
+  stroke?: number;
   className?: string;
 }) {
   const icons = socialLinks.map((link) => (
@@ -29,8 +49,9 @@ export default function SocialLinks({
       c={color}
       color={color}
       className={className}
+      style={{ cursor: 'pointer' }}
     >
-      <link.icon stroke={1.5} style={style} />
+      <link.icon stroke={stroke ?? 1.5} style={style} />
     </ActionIcon>
   ));
 

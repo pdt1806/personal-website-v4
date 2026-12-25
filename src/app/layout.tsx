@@ -1,10 +1,9 @@
 import { ColorSchemeScript, mantineHtmlProps } from '@mantine/core';
-import '@mantine/core/styles.css';
-import 'aos/dist/aos.css';
 import type { Metadata } from 'next';
 import { Cabin } from 'next/font/google';
 import SiteLayout from '../components/Layout';
 import Providers from '../components/Providers';
+import './globals.css';
 
 const cabin = Cabin({
   subsets: ['latin'],
@@ -14,14 +13,17 @@ const cabin = Cabin({
   variable: '--font-cabin',
 });
 
+const WEB_TITLE = 'Benny Nguyen';
+const WEB_DESCRIPTION =
+  'Designing, building, and shipping fast, scalable web apps from UI to backend.';
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://bennynguyen.dev'),
   title: {
     default: 'Benny Nguyen',
     template: '%s | Benny Nguyen',
   },
-  description:
-    'A college student passionate about programming. I am confident in my ability to achieve great things in the future.',
+  description: WEB_DESCRIPTION,
   icons: {
     icon: '/icons/webIcon_32.png',
   },
@@ -30,9 +32,8 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'article',
-    title: 'This is Benny Nguyen',
-    description:
-      'A college student passionate about programming. I am confident in my ability to achieve great things in the future.',
+    title: WEB_TITLE,
+    description: WEB_DESCRIPTION,
     url: 'https://bennynguyen.dev',
     images: [
       {
@@ -45,9 +46,8 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: '@pdteggman',
     creator: '@pdteggman',
-    title: 'This is Benny Nguyen',
-    description:
-      'A college student passionate about programming. I am confident in my ability to achieve great things in the future.',
+    title: WEB_TITLE,
+    description: WEB_DESCRIPTION,
     images: [
       {
         url: 'https://bennynguyen.dev/images/thumbnail.png',

@@ -100,7 +100,7 @@ function ContactForm({
       />
       <Box mt="md">
         <Turnstile
-          siteKey={TURNSTILE_SITE_KEY || ""}
+          siteKey={TURNSTILE_SITE_KEY || ''}
           ref={turnstileRef}
           onSuccess={(token) => setTurnstileToken(token)}
           onExpire={() => setTurnstileToken(null)}
@@ -114,6 +114,8 @@ function ContactForm({
           href="https://www.cloudflare.com/en-gb/turnstile-privacy-policy/"
           fz="xs"
           c="bn-blue"
+          style={{ cursor: 'pointer' }}
+          target="_blank"
         >
           Cloudflare's Turnstile Privacy Addendum
         </Anchor>{' '}
@@ -211,7 +213,7 @@ export default function Contact() {
           <Title order={1} ta="center">
             Interested in collaborating with me?
           </Title>
-          <Text c="dimmed" mt="md" ta="center">
+          <Text c="dimmed" mt="md" ta="center" fz="lg">
             I'm always open to new opportunities and collaborations. Feel free to contact me!
           </Text>
         </Flex>

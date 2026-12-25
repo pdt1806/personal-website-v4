@@ -32,7 +32,7 @@ export function Error404() {
             component={Link}
             href="/"
           >
-            Get back to home page
+            Back to home page
           </Button>
         </Box>
         <Box className={classes.desktopImage}>

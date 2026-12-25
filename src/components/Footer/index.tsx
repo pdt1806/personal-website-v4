@@ -45,16 +45,13 @@ export default function Footer() {
             </Text>
           </Group>
           <Text size="xs" c="dimmed" className={classes.description}>
-            A{' '}
-            <Text component="span" inherit fw="bold">
-              Front-end developer
-            </Text>{' '}
-            who enjoys and wants to know more about programming.
+            Designing, building, and shipping <strong>fast, scalable</strong> web apps from UI to
+            backend.
           </Text>
         </div>
         <div className={classes.groups}>
           <div className={classes.wrapper}>
-            <Text className={classes.title} mb="sm">
+            <Text className={classes.title} mb="sm" fw="bold">
               Contact
             </Text>
             <Text size="sm" c="dimmed">
@@ -65,7 +62,7 @@ export default function Footer() {
             </Text>
           </div>
           <div className={classes.wrapper}>
-            <Text className={classes.title} mb="sm">
+            <Text className={classes.title} mb="sm" fw="bold">
               Local time
             </Text>
             <Text size="sm" c="dimmed" suppressHydrationWarning>
