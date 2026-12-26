@@ -113,9 +113,11 @@ function ContactForm({
         <Anchor
           href="https://www.cloudflare.com/en-gb/turnstile-privacy-policy/"
           fz="xs"
-          c="bn-blue"
+          c="bn-blue.8"
+          underline="always"
           style={{ cursor: 'pointer' }}
           target="_blank"
+          rel="noopener noreferrer"
         >
           Cloudflare's Turnstile Privacy Addendum
         </Anchor>{' '}
@@ -125,7 +127,7 @@ function ContactForm({
           type="submit"
           disabled={isDisabled || !turnstileToken}
           loading={messageSending}
-          color="bn-blue"
+          color="bn-blue.8"
         >
           Send message
         </Button>

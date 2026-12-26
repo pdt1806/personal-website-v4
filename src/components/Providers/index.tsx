@@ -1,6 +1,6 @@
 'use client';
 
-import { createTheme, MantineProvider } from '@mantine/core';
+import { createTheme, type CSSVariablesResolver, MantineProvider } from '@mantine/core';
 import AOS from 'aos';
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
@@ -17,10 +17,21 @@ const theme = createTheme({
       '#41abdd',
       '#31a6dc',
       '#1f90c4',
-      '#0a80b0',
+      '#087dab',
       '#006f9c',
     ],
   },
+});
+
+const cssVariablesResolver: CSSVariablesResolver = () => ({
+  variables: {},
+  light: {
+    '--mantine-color-dimmed': '#596270',
+    '--mantine-color-bn-blue-light-color': '#006f9c',
+    '--mantine-color-green-light-color': '#1e7330',
+    '--mantine-color-gray-light-color': '#495057',
+  },
+  dark: {},
 });
 
 export default function Providers({ children }: { children: React.ReactNode }) {
@@ -103,5 +114,9 @@ export default function Providers({ children }: { children: React.ReactNode }) {
     };
   }, [pathname]);
 
-  return <MantineProvider theme={theme}>{children}</MantineProvider>;
+  return (
+    <MantineProvider theme={theme} cssVariablesResolver={cssVariablesResolver}>
+      {children}
+    </MantineProvider>
+  );
 }

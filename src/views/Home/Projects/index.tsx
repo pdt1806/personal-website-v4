@@ -18,7 +18,6 @@ import {
   Text,
 } from '@mantine/core';
 import { IconBrandGithub } from '@tabler/icons-react';
-import Link from 'next/link';
 import { workType } from '../Work';
 import classes from './index.module.css';
 
@@ -130,23 +129,32 @@ const Projects = () => {
 
                   <Box mt="auto">
                     <Group mt="xs">
-                      <Link href={work.url} target="_blank" style={{ flex: 1 }}>
-                        <Button radius="md" w="100%" style={{ cursor: 'pointer' }} color="bn-blue">
-                          Visit
-                        </Button>
-                      </Link>
+                      <Button
+                        component="a"
+                        href={work.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Visit ${work.title}`}
+                        radius="md"
+                        style={{ flex: 1, cursor: 'pointer' }}
+                        color="bn-blue.8"
+                      >
+                        Visit
+                      </Button>
                       {work.source && (
-                        <Link href={work.source} target="_blank" rel="noopener noreferrer">
-                          <ActionIcon
-                            variant="default"
-                            radius="md"
-                            size={36}
-                            aria-label={`${work.title} source code on GitHub`}
-                            style={{ cursor: 'pointer' }}
-                          >
-                            <IconBrandGithub stroke={1.5} />
-                          </ActionIcon>
-                        </Link>
+                        <ActionIcon
+                          component="a"
+                          href={work.source}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          variant="default"
+                          radius="md"
+                          size={36}
+                          aria-label={`${work.title} source code on GitHub`}
+                          style={{ cursor: 'pointer' }}
+                        >
+                          <IconBrandGithub stroke={1.5} />
+                        </ActionIcon>
                       )}
                     </Group>
                   </Box>

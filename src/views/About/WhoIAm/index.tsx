@@ -30,7 +30,7 @@ const WhoIAm = () => {
             <Stack gap="md" mt="md">
               <Text>
                 Hello, my name is{' '}
-                <Text span c="bn-blue" fw={'bold'}>
+                <Text span c="bn-blue.9" fw={'bold'}>
                   Benny Nguyen
                 </Text>
                 . I've loved tinkering with computers and programming ever since I was a kid, and in

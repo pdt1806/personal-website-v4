@@ -3,7 +3,7 @@ import { ViewTransition } from 'react';
 import About from '../../views/About';
 
 const ABOUT_DESCRIPTION =
-  'Learn about Benny Nguyen, a Computer Science & Engineering student at UC Davis and Software Engineer at AggieWorks building Expresso, plus education, experience, and life beyond code.';
+  'Get to know Benny Nguyen, my journey into software engineering, my education at UC Davis, past experience, and what I enjoy outside of code.';
 
 const profileStructuredData = {
   '@context': 'https://schema.org',

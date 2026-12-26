@@ -119,7 +119,7 @@ function PhotographyCard() {
             <IconCamera size={18} stroke={1.8} />
           </Avatar>
           <Box style={{ minWidth: 0, flex: 1 }}>
-            <Text fz={10} fw={700} c="bn-blue" lts="0.06em" lh={1.2}>
+            <Text fz={10} fw={700} c="bn-blue.9" lts="0.06em" lh={1.2}>
               {photographyGear.eyebrow}
             </Text>
             <Text fz="xs" fw={600} truncate mt={2}>
@@ -173,7 +173,7 @@ function AnimeCard() {
         <Box className={classes.musicPill} mt="md">
           <Box className={classes.vinyl} aria-hidden="true" />
           <Box style={{ minWidth: 0 }}>
-            <Text fz={10} fw={700} c="bn-blue" lts="0.06em" lh={1.2}>
+            <Text fz={10} fw={700} c="bn-blue.9" lts="0.06em" lh={1.2}>
               {jMusicVibe.eyebrow}
             </Text>
             <Text fz="xs" fw={600} truncate mt={2}>
@@ -321,13 +321,13 @@ function HomeLabCard() {
             </Text>
 
             <SimpleGrid cols={3} spacing="xs" pb={4} className={classes.terminalHeader}>
-              <Text fz={11} ff="monospace" c="#64748b">
+              <Text fz={11} ff="monospace" c="#94a3b8">
                 NAMES
               </Text>
-              <Text fz={11} ff="monospace" c="#64748b">
+              <Text fz={11} ff="monospace" c="#94a3b8">
                 DESCRIPTION
               </Text>
-              <Text fz={11} ff="monospace" c="#64748b" ta="right">
+              <Text fz={11} ff="monospace" c="#94a3b8" ta="right">
                 STATUS
               </Text>
             </SimpleGrid>
@@ -358,7 +358,7 @@ function HomeLabCard() {
             <Text fz={11} ff="monospace" c="#38bdf8" style={{ flexShrink: 0 }}>
               benny@homelab:~$ <span className={classes.cursor}>▊</span>
             </Text>
-            <Text fz={11} ff="monospace" c="#64748b" truncate>
+            <Text fz={11} ff="monospace" c="#94a3b8" truncate>
               Ubuntu · Docker · {homelabContainers.length} containers running
             </Text>
           </Group>

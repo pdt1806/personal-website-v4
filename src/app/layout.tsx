@@ -16,7 +16,7 @@ const cabin = Cabin({
 const SITE_URL = 'https://bennynguyen.dev';
 const WEB_TITLE = 'Benny Nguyen | Full-Stack Software Engineer';
 const WEB_DESCRIPTION =
-  'Benny Nguyen is a full-stack software engineer and Computer Science & Engineering student at UC Davis building fast, scalable web apps with TypeScript, React, Next.js, Go, and PostgreSQL.';
+  'Benny Nguyen is a full-stack software engineer and UC Davis CS student building fast, scalable web apps with TypeScript, Next.js, Go, and PostgreSQL.';
 
 const structuredData = {
   '@context': 'https://schema.org',
