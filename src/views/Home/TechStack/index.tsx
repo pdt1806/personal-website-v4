@@ -125,6 +125,8 @@ export default function TechStack() {
                     <Image
                       src={`/icons/tech/${tech.icon ?? tech.name.toLowerCase()}.svg`}
                       alt={tech.name}
+                      loading="lazy"
+                      decoding="async"
                       className={classes.techIcon}
                     />
                     <Text>{tech.name}</Text>

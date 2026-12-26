@@ -1,6 +1,5 @@
 @import '@mantine/core/styles.css';
 @import '@mantine/carousel/styles.css';
-@import 'aos/dist/aos.css';
 
 @property --border-fill {
   syntax: '<angle>';

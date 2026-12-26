@@ -90,7 +90,23 @@ const Projects = () => {
                 <Card radius="md" padding="md" h="100%" className={classes.card}>
                   <CardSection>
                     <Box className={classes.imageWrap}>
-                      <Image src={work.img} alt={work.title} className={classes.image} />
+                      <Image
+                        src={work.img}
+                        srcSet={
+                          work.key === 'disi'
+                            ? `${work.img.replace(/\.webp$/, '-sm.webp')} 1100w, ${work.img} 1600w`
+                            : `${work.img.replace(/\.webp$/, '-sm.webp')} 800w, ${work.img} 1280w`
+                        }
+                        sizes={
+                          work.key === 'disi'
+                            ? '(max-width: 62em) calc((100vw - 32px) * 1.45), min(48vw, 640px)'
+                            : '(max-width: 62em) calc(100vw - 32px), min(33vw, 440px)'
+                        }
+                        alt={work.title}
+                        loading="lazy"
+                        decoding="async"
+                        className={classes.image}
+                      />
                     </Box>
                   </CardSection>
 

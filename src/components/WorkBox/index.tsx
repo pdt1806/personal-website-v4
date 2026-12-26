@@ -88,7 +88,11 @@ export function WorkBox({ work }: { work: workType }) {
                   >
                     <Image
                       src={slide}
+                      srcSet={`${slide.replace(/\.webp$/, '-sm.webp')} 960w, ${slide} 1600w`}
+                      sizes="(max-width: 62em) calc(100vw - 32px), min(50vw, 636px)"
                       alt={`${work.title} preview ${index + 1}`}
+                      loading="lazy"
+                      decoding="async"
                       w="100%"
                       h="100%"
                       fit="cover"
