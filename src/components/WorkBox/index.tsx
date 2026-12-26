@@ -51,6 +51,8 @@ export function WorkBox({ work }: { work: workType }) {
 
   return (
     <Flex
+      className={classes.workBox}
+      data-scroll-animate
       gap={{ base: 'md', md: 100 }}
       direction={{ base: 'column', md: 'row' }}
       align="flex-start"
@@ -59,17 +61,9 @@ export function WorkBox({ work }: { work: workType }) {
         w={{ base: '100%', md: '50%' }}
         maw={{ base: '100%', md: 636 }}
         style={{ flexShrink: 0 }}
+        className={classes.mediaBorder}
       >
-        <Box
-          style={{
-            position: 'relative',
-            width: '100%',
-            paddingBottom: '61.805%',
-            overflow: 'hidden',
-            border: '2px solid var(--mantine-color-gray-1)',
-            borderRadius: 'var(--mantine-radius-md)',
-          }}
-        >
+        <Box className={classes.mediaInner}>
           <Carousel
             getEmblaApi={setEmbla}
             withControls={false}
@@ -108,7 +102,9 @@ export function WorkBox({ work }: { work: workType }) {
       </Box>
       <Box style={{ flex: 1, minWidth: 0 }}>
         <Link href={work.url} target="_blank" className={classes.titleLink}>
-          <Title order={2}>{work.title}</Title>
+          <Title order={3} size="h2">
+            {work.title}
+          </Title>
         </Link>
         <Text mt="xs" c="dimmed" fz="sm">
           {work.position}

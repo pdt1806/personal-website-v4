@@ -1,6 +1,7 @@
 'use client';
 
 /* eslint-disable react/no-unescaped-entities */
+import SectionTitle from '@/components/SectionTitle';
 import {
   Alert,
   Anchor,
@@ -15,7 +16,6 @@ import {
   Text,
   TextInput,
   Textarea,
-  Title,
 } from '@mantine/core';
 import { isEmail, isNotEmpty, useForm } from '@mantine/form';
 import { Turnstile, TurnstileInstance } from '@marsidev/react-turnstile';
@@ -210,12 +210,11 @@ export default function Contact() {
       <Divider my="xl" />
       <Center mb="xl">
         <Flex direction="column" align="center">
-          <Title order={1} ta="center">
-            Interested in collaborating with me?
-          </Title>
-          <Text c="dimmed" mt="md" ta="center" fz="lg">
-            I'm always open to new opportunities and collaborations. Feel free to contact me!
-          </Text>
+          <SectionTitle
+            title="Let's Have a Chat"
+            description="I'm always open to new opportunities and collaborations."
+            center
+          />
         </Flex>
       </Center>
       <Paper shadow="md" radius="lg">

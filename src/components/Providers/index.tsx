@@ -34,5 +34,74 @@ export default function Providers({ children }: { children: React.ReactNode }) {
     AOS.refreshHard();
   }, [pathname]);
 
+  useEffect(() => {
+    if (
+      typeof window === 'undefined' ||
+      typeof IntersectionObserver === 'undefined' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
+    const mq = window.matchMedia('(max-width: 61.99375em)');
+    let observer: IntersectionObserver | null = null;
+    let rafId: number | null = null;
+
+    const clearAll = () => {
+      document
+        .querySelectorAll<HTMLElement>('[data-scroll-animate][data-in-view]')
+        .forEach((el) => el.removeAttribute('data-in-view'));
+    };
+
+    const disconnect = () => {
+      observer?.disconnect();
+      observer = null;
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
+
+    const setup = () => {
+      disconnect();
+      if (!mq.matches) {
+        clearAll();
+        return;
+      }
+
+      rafId = requestAnimationFrame(() => {
+        const elements = document.querySelectorAll<HTMLElement>('[data-scroll-animate]');
+        if (elements.length === 0) return;
+
+        observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.setAttribute('data-in-view', 'true');
+              } else {
+                entry.target.removeAttribute('data-in-view');
+              }
+            }
+          },
+          {
+            rootMargin: '-38% 0px -38% 0px',
+            threshold: 0,
+          }
+        );
+
+        elements.forEach((el) => observer?.observe(el));
+      });
+    };
+
+    setup();
+    mq.addEventListener('change', setup);
+
+    return () => {
+      mq.removeEventListener('change', setup);
+      disconnect();
+      clearAll();
+    };
+  }, [pathname]);
+
   return <MantineProvider theme={theme}>{children}</MantineProvider>;
 }

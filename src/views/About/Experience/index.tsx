@@ -1,5 +1,6 @@
 'use client';
 
+import SectionTitle from '@/components/SectionTitle';
 import {
   Avatar,
   Box,
@@ -10,8 +11,8 @@ import {
   List,
   ListItem,
   Pill,
+  Space,
   Text,
-  Title,
 } from '@mantine/core';
 import { Fragment } from 'react';
 
@@ -21,8 +22,8 @@ interface ExperienceItem {
   location: string;
   role: string;
   organization: string;
-  subtitle: string;
-  logo: string;
+  subtitle?: string;
+  logo?: string;
   fallback: string;
   highlights: string[];
   tags: string[];
@@ -33,7 +34,7 @@ const experiences: ExperienceItem[] = [
     key: 'aggieworks',
     date: 'Oct 2026 – Present',
     location: 'Davis, CA',
-    role: 'Software Engineer',
+    role: 'Software Engineer – Expresso',
     organization: 'AggieWorks',
     subtitle: 'Student-run organization building 8+ software products for the UC Davis community',
     logo: '/images/components/aggieworks-logo.webp',
@@ -44,6 +45,20 @@ const experiences: ExperienceItem[] = [
       'Developed the responsive About page, route-aware navigation, animated FAQ collapsibles, and native SVG/CSS hero banner from Figma designs.',
     ],
     tags: ['Next.js', 'TypeScript', 'Go', 'PostgreSQL', 'PostHog'],
+  },
+  {
+    key: 'amw-design',
+    date: 'Aug 2024 – Dec 2024',
+    location: 'Remote',
+    role: 'Computer Science Intern',
+    organization: 'AMW Design',
+    logo: '/images/components/amw-design-logo.webp',
+    fallback: 'AD',
+    highlights: [
+      'Developed a chess layout app that generates customizable board arrangements with instructions and supports printing up to four boards per page for instructional materials.',
+      'Built a modular HTML5 Canvas game engine using object-oriented JavaScript, featuring animation loops, sprite grouping, pointer interactions, hit detection, scaling, and FPS controls.',
+    ],
+    tags: ['JavaScript', 'HTML5 Canvas', 'HTML', 'CSS'],
   },
   {
     key: 'emochoice',
@@ -67,13 +82,11 @@ export default function Experience() {
   return (
     <Box py="lg">
       <Container size="lg">
-        <Title order={1} mb="sm">
-          Experience
-        </Title>
-        <Text mb="lg" c="dimmed" fz="lg">
-          Roles and real-world teams where I've designed, built, and shipped full-stack software.
-        </Text>
-
+        <SectionTitle
+          title="Experience"
+          description="Roles and real-world teams where I've designed, built, and shipped full-stack software."
+        />
+        <Space h="lg" />
         {experiences.map((exp, index) => (
           <Fragment key={`experience-${exp.key}`}>
             <Flex
@@ -102,7 +115,7 @@ export default function Experience() {
                     variant="light"
                     styles={{
                       root: {
-                        backgroundColor: '#ffffff',
+                        ...(exp.logo ? { backgroundColor: '#ffffff' } : {}),
                         border: '1px solid var(--mantine-color-gray-2)',
                       },
                       image: { objectFit: 'contain', padding: 4 },
@@ -114,9 +127,11 @@ export default function Experience() {
                     <Text fz="lg" fw={600}>
                       {exp.role} · {exp.organization}
                     </Text>
-                    <Text fz="sm" c="dimmed" mt={2}>
-                      {exp.subtitle}
-                    </Text>
+                    {exp.subtitle && (
+                      <Text fz="sm" c="dimmed" mt={2}>
+                        {exp.subtitle}
+                      </Text>
+                    )}
                   </Box>
                 </Group>
 

@@ -1,12 +1,14 @@
 import { Box } from '@mantine/core';
 import Footer from '../Footer';
-import { Header } from '../Header';
+import { Navbar } from '../Navbar';
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <Header />
-      <Box style={{ overflowX: 'hidden' }}>{children}</Box>
+      <Navbar />
+      <Box component="main" style={{ overflowX: 'hidden' }}>
+        {children}
+      </Box>
       <Footer />
     </>
   );

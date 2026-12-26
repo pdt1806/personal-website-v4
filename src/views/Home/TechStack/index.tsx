@@ -1,7 +1,9 @@
 'use client';
 
 /* eslint-disable react/no-unescaped-entities */
-import { Box, Container, Flex, Group, Image, Text, Title } from '@mantine/core';
+import SectionTitle from '@/components/SectionTitle';
+import { Box, Container, Flex, Group, Image, Space, Text } from '@mantine/core';
+import classes from './index.module.css';
 
 const technologies: {
   key: string;
@@ -89,14 +91,12 @@ export default function TechStack() {
   return (
     <Box pt="xl">
       <Container size="lg">
-        <Title order={1} mb="sm">
-          Tech Stack
-        </Title>
-        <Text mb="lg" c="dimmed" fz="lg">
-          The core languages, frameworks, and tools I reach for to build fast, reliable software.
-          I'm always quick to pick up whatever the project needs.
-        </Text>
-
+        <SectionTitle
+          title="Tech Stack"
+          description="The core languages, frameworks, and tools I reach for to build fast, reliable software.
+          I'm always quick to pick up whatever the project needs."
+        />
+        <Space h="lg" />
         {technologies.map((category) => (
           <Flex
             direction={{ base: 'column', md: 'row' }}
@@ -104,21 +104,28 @@ export default function TechStack() {
             gap={{ base: 'sm', md: 'xl' }}
             py="lg"
             key={`tech-stack-${category.key}`}
+            className={classes.row}
+            data-scroll-animate
           >
             <Box w={{ sm: 220 }} style={{ flexShrink: 0 }} mb={{ base: 'sm', md: 0 }}>
-              <Text fz="lg" fw={600}>
+              <Text fz="lg" fw={600} className={classes.categoryTitle}>
                 {category.name}
               </Text>
             </Box>
 
             <Box>
-              <Group>
+              <Group gap="xs" className={classes.itemsGroup}>
                 {category.items.map((tech) => (
-                  <Group key={`${category.key}-${tech.name}`}>
+                  <Group
+                    key={`${category.key}-${tech.name}`}
+                    gap="xs"
+                    wrap="nowrap"
+                    className={classes.techItem}
+                  >
                     <Image
                       src={`/icons/tech/${tech.icon ?? tech.name.toLowerCase()}.svg`}
                       alt={tech.name}
-                      style={{ width: 28, height: 'max-content' }}
+                      className={classes.techIcon}
                     />
                     <Text>{tech.name}</Text>
                   </Group>

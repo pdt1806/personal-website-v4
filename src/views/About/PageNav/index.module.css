@@ -1,0 +1,65 @@
+.link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+}
+
+.card {
+  height: 100%;
+  background-color: #ffffff;
+  border-color: var(--mantine-color-gray-3);
+  transition:
+    border-color 200ms ease,
+    transform 200ms ease,
+    box-shadow 200ms ease;
+
+  @media (min-width: $mantine-breakpoint-md) and (hover: hover) {
+    &:hover {
+      border-color: var(--mantine-color-bn-blue-5);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+
+      & .title {
+        color: var(--mantine-color-bn-blue-6);
+      }
+
+      & .arrowLeft {
+        transform: translateX(-4px);
+      }
+
+      & .arrowRight {
+        transform: translateX(4px);
+      }
+    }
+  }
+
+  @media (max-width: 61.99375em) {
+    &[data-in-view='true'] {
+      border-color: var(--mantine-color-bn-blue-5);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+
+      & .title {
+        color: var(--mantine-color-bn-blue-6);
+      }
+
+      & .arrowLeft {
+        transform: translateX(-4px);
+      }
+
+      & .arrowRight {
+        transform: translateX(4px);
+      }
+    }
+  }
+}
+
+.title {
+  transition: color 200ms ease;
+}
+
+.arrowLeft,
+.arrowRight {
+  transition: transform 200ms ease;
+}

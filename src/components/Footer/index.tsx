@@ -58,7 +58,7 @@ export default function Footer() {
               Email: me@bennynguyen.dev
             </Text>
             <Text size="sm" c="dimmed">
-              Based in: Davis, California
+              Based in: Davis & Sacramento, CA
             </Text>
           </div>
           <div className={classes.wrapper}>

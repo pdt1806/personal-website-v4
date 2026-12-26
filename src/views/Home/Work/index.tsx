@@ -1,6 +1,7 @@
 /* eslint-disable react/no-unescaped-entities */
 
-import { Box, Container, Stack, Text, Title } from '@mantine/core';
+import SectionTitle from '@/components/SectionTitle';
+import { Box, Container, Stack } from '@mantine/core';
 import { WorkBox } from '../../../components/WorkBox';
 
 export type workType = {
@@ -36,7 +37,7 @@ const works: workType[] = [
       '/images/works/expresso/expresso-2.webp',
     ],
     url: 'https://expressodavis.org/',
-    tags: ['Next.js'],
+    tags: ['Next.js', 'TypeScript', 'Go', 'PostgreSQL', 'sqlc', 'PostHog'],
   },
   {
     key: 'emochoice',
@@ -56,7 +57,7 @@ const works: workType[] = [
       '/images/works/emochoice/emochoice-2.webp',
     ],
     url: 'https://emochoice.ca/',
-    tags: [],
+    tags: ['React', 'TypeScript', 'Vite', 'Mantine', 'PocketBase', 'Cloudflare Pages'],
   },
 ];
 
@@ -64,11 +65,11 @@ export default function Work() {
   return (
     <Box id="work" py="xl" style={{ scrollMarginTop: 60 }}>
       <Container size="lg" mb="xl">
-        <Title mt="sm">Selected Work</Title>
-        <Text mt="md" fz="lg" c="dimmed">
-          Real-world products I've built from concept to deployment, spanning responsive frontends,
-          custom workflows, and backend systems.
-        </Text>
+        <SectionTitle
+          title="Selected Work"
+          description=" Real-world products I've built from concept to deployment, spanning responsive frontends,
+          custom workflows, and backend systems."
+        />
       </Container>
       <Container size="xl">
         <Stack gap="calc(1.5 * var(--mantine-spacing-xl))">

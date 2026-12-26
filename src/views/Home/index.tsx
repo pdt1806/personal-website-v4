@@ -1,5 +1,6 @@
 import HeroHeader from '../../components/HeroHeader';
 import Contact from './Contact';
+import { HowIBuild } from './HowIBuild';
 import Projects from './Projects';
 import TechStack from './TechStack';
 import Work from './Work';
@@ -11,6 +12,7 @@ export default function Home() {
       <Work />
       <Projects />
       <TechStack />
+      <HowIBuild />
       <Contact />
     </>
   );

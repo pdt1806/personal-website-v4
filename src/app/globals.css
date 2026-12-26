@@ -2,6 +2,12 @@
 @import '@mantine/carousel/styles.css';
 @import 'aos/dist/aos.css';
 
+@property --border-fill {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
 body {
   background-color: #f6f8fb;
   background-image:

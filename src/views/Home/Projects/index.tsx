@@ -1,5 +1,6 @@
 'use client';
 
+import SectionTitle from '@/components/SectionTitle';
 import {
   ActionIcon,
   Box,
@@ -15,11 +16,11 @@ import {
   ListItem,
   Pill,
   Text,
-  Title,
 } from '@mantine/core';
 import { IconBrandGithub } from '@tabler/icons-react';
 import Link from 'next/link';
 import { workType } from '../Work';
+import classes from './index.module.css';
 
 const works: workType[] = [
   {
@@ -76,83 +77,81 @@ const Projects = () => {
   return (
     <Box py="xl">
       <Container size="lg" mb="xl">
-        <Title mt="sm">Projects</Title>
-        <Text mt="md" fz="lg" c="dimmed">
-          Personal projects, developer tools, and experiments I've built to solve everyday
-          annoyances and explore new ideas.
-        </Text>
+        <SectionTitle
+          title="Projects"
+          description="Personal projects, developer tools, and experiments I've built to solve everyday
+          annoyances and explore new ideas."
+        />
       </Container>
       <Container size="xl">
         <Grid gap="md" align="stretch">
           {works.map((work) => (
             <GridCol key={`project-${work.key}`} span={{ base: 12, md: 4 }}>
-              <Card withBorder radius="md" padding="md" h="100%">
-                <CardSection>
-                  <Image
-                    style={{ aspectRatio: 1.91 }}
-                    src={work.img}
-                    alt={work.title}
-                    w="100%"
-                    h="100%"
-                    fit="cover"
-                  />
-                </CardSection>
-
-                <CardSection px="md" mt="md">
-                  <Text fz="xl" fw={600}>
-                    {work.title}
-                  </Text>
-                  <Text fz="sm" c="dimmed">
-                    {work.position}
-                  </Text>
-
-                  <Text fz="md" mt="xs">
-                    {work.description}
-                  </Text>
-                </CardSection>
-
-                {work.detail.length > 0 && (
-                  <CardSection px="md" mb="md">
-                    <List mt="sm">
-                      {work.detail.map((line, index) => (
-                        <ListItem fz="sm" key={`${work.key}-detail-${index}`}>
-                          {line}
-                        </ListItem>
-                      ))}
-                    </List>
+              <Box className={classes.cardWrapper} data-scroll-animate>
+                <Card radius="md" padding="md" h="100%" className={classes.card}>
+                  <CardSection>
+                    <Box className={classes.imageWrap}>
+                      <Image src={work.img} alt={work.title} className={classes.image} />
+                    </Box>
                   </CardSection>
-                )}
 
-                {work.tags.length > 0 && (
-                  <Group my="xs">
-                    {work.tags.map((tag, index) => (
-                      <Pill key={`${work.key}-tag-${index}`}>{tag}</Pill>
-                    ))}
-                  </Group>
-                )}
+                  <CardSection px="md" mt="md">
+                    <Text fz="xl" fw={600}>
+                      {work.title}
+                    </Text>
+                    <Text fz="sm" c="dimmed">
+                      {work.position}
+                    </Text>
 
-                <Box mt="auto">
-                  <Group mt="xs">
-                    <Link href={work.url} target="_blank" style={{ flex: 1 }}>
-                      <Button radius="md" w="100%" style={{ cursor: 'pointer' }} color="bn-blue">
-                        Visit
-                      </Button>
-                    </Link>
-                    {work.source && (
-                      <Link href={work.source} target="_blank">
-                        <ActionIcon
-                          variant="default"
-                          radius="md"
-                          size={36}
-                          style={{ cursor: 'pointer' }}
-                        >
-                          <IconBrandGithub stroke={1.5} />
-                        </ActionIcon>
+                    <Text fz="md" mt="xs">
+                      {work.description}
+                    </Text>
+                  </CardSection>
+
+                  {work.detail.length > 0 && (
+                    <CardSection px="md" mb="md">
+                      <List mt="sm">
+                        {work.detail.map((line, index) => (
+                          <ListItem fz="sm" key={`${work.key}-detail-${index}`}>
+                            {line}
+                          </ListItem>
+                        ))}
+                      </List>
+                    </CardSection>
+                  )}
+
+                  {work.tags.length > 0 && (
+                    <Group my="xs">
+                      {work.tags.map((tag, index) => (
+                        <Pill key={`${work.key}-tag-${index}`}>{tag}</Pill>
+                      ))}
+                    </Group>
+                  )}
+
+                  <Box mt="auto">
+                    <Group mt="xs">
+                      <Link href={work.url} target="_blank" style={{ flex: 1 }}>
+                        <Button radius="md" w="100%" style={{ cursor: 'pointer' }} color="bn-blue">
+                          Visit
+                        </Button>
                       </Link>
-                    )}
-                  </Group>
-                </Box>
-              </Card>
+                      {work.source && (
+                        <Link href={work.source} target="_blank" rel="noopener noreferrer">
+                          <ActionIcon
+                            variant="default"
+                            radius="md"
+                            size={36}
+                            aria-label={`${work.title} source code on GitHub`}
+                            style={{ cursor: 'pointer' }}
+                          >
+                            <IconBrandGithub stroke={1.5} />
+                          </ActionIcon>
+                        </Link>
+                      )}
+                    </Group>
+                  </Box>
+                </Card>
+              </Box>
             </GridCol>
           ))}
         </Grid>

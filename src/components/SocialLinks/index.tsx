@@ -45,7 +45,7 @@ export default function SocialLinks({
       component="a"
       href={link.to}
       target="_blank"
-      rel="noopener noreferrer"
+      rel="noopener noreferrer me"
       c={color}
       color={color}
       className={className}

@@ -1,5 +1,6 @@
 'use client';
 
+import SectionTitle from '@/components/SectionTitle';
 import {
   Badge,
   Box,
@@ -12,7 +13,6 @@ import {
   Text,
   Timeline,
   TimelineItem,
-  Title,
 } from '@mantine/core';
 import type { ReactNode } from 'react';
 
@@ -66,14 +66,12 @@ export default function Education() {
   return (
     <Box py="lg">
       <Container size="lg">
-        <Title order={1} mb="sm">
-          Education
-        </Title>
-        <Text mb="xl" c="dimmed" fz="lg">
-          Academic background and the places that shaped how I think and learn.
-        </Text>
-
+        <SectionTitle
+          title="Education"
+          description="Academic background and the places that shaped how I think and learn."
+        />
         <Timeline
+          mt="xl"
           active={0}
           bulletSize={42}
           lineWidth={2}
