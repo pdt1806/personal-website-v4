@@ -10,7 +10,6 @@ export default function HeroHeader() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    let isLoaded = document.readyState === 'complete';
     let isTabVisible = document.visibilityState === 'visible';
     let isInView = typeof IntersectionObserver === 'undefined';
     let rafId: number | null = null;
@@ -18,22 +17,16 @@ export default function HeroHeader() {
     let observer: IntersectionObserver | null = null;
 
     const cleanup = () => {
-      window.removeEventListener('load', handleLoad);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       observer?.disconnect();
     };
 
     const tryStart = () => {
-      if (triggered || !isLoaded || !isTabVisible || !isInView) return;
+      if (triggered || !isTabVisible || !isInView) return;
       triggered = true;
       rafId = requestAnimationFrame(() => setReady(true));
       cleanup();
     };
-
-    function handleLoad() {
-      isLoaded = true;
-      tryStart();
-    }
 
     function handleVisibilityChange() {
       isTabVisible = document.visibilityState === 'visible';
@@ -53,9 +46,6 @@ export default function HeroHeader() {
       observer.observe(heroRef.current);
     }
 
-    if (!isLoaded) {
-      window.addEventListener('load', handleLoad, { once: true });
-    }
     if (!isTabVisible) {
       document.addEventListener('visibilitychange', handleVisibilityChange);
     }

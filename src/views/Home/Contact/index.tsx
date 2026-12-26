@@ -20,7 +20,7 @@ import {
 import { isEmail, isNotEmpty, useForm } from '@mantine/form';
 import { Turnstile, TurnstileInstance } from '@marsidev/react-turnstile';
 import { IconInfoCircle } from '@tabler/icons-react';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ContactFormType } from '../../../utils/types';
 import { ContactIconsList } from './icons';
 import classes from './index.module.css';
@@ -35,6 +35,8 @@ function ContactForm({
   form,
   setMessageSent,
   setErrorMessage,
+  shouldLoadTurnstile,
+  onInteract,
 }: {
   onSubmit: (token: string) => Promise<void>;
   messageSent: boolean | null;
@@ -43,6 +45,8 @@ function ContactForm({
   form: ContactFormType;
   setMessageSent: (value: boolean | null) => void;
   setErrorMessage: (value: string | null) => void;
+  shouldLoadTurnstile: boolean;
+  onInteract: () => void;
 }) {
   const turnstileRef = useRef<TurnstileInstance | null>(null);
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
@@ -66,7 +70,12 @@ function ContactForm({
   const isDisabled = messageSending || messageSent === true;
 
   return (
-    <Box className={classes.form} component="form" onSubmit={form.onSubmit(handleSubmit)}>
+    <Box
+      className={classes.form}
+      component="form"
+      onSubmit={form.onSubmit(handleSubmit)}
+      onFocusCapture={onInteract}
+    >
       <TextInput
         disabled={isDisabled}
         label="Full name"
@@ -99,14 +108,16 @@ function ContactForm({
         {...form.getInputProps('message')}
       />
       <Box mt="md">
-        <Turnstile
-          siteKey={TURNSTILE_SITE_KEY || ''}
-          ref={turnstileRef}
-          onSuccess={(token) => setTurnstileToken(token)}
-          onExpire={() => setTurnstileToken(null)}
-          onError={() => setTurnstileToken(null)}
-          onTimeout={() => setTurnstileToken(null)}
-        />
+        {shouldLoadTurnstile && (
+          <Turnstile
+            siteKey={TURNSTILE_SITE_KEY || ''}
+            ref={turnstileRef}
+            onSuccess={(token) => setTurnstileToken(token)}
+            onExpire={() => setTurnstileToken(null)}
+            onError={() => setTurnstileToken(null)}
+            onTimeout={() => setTurnstileToken(null)}
+          />
+        )}
       </Box>
       <Text c="dimmed" fz="xs" mt="xs">
         This site is protected by Cloudflare Turnstile.{' '}
@@ -166,9 +177,32 @@ export default function Contact() {
     },
   }) as ContactFormType;
 
+  const contactRef = useRef<HTMLDivElement | null>(null);
+  const [shouldLoadTurnstile, setShouldLoadTurnstile] = useState(false);
   const [messageSending, setMessageSending] = useState(false);
   const [messageSent, setMessageSent] = useState<boolean | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (shouldLoadTurnstile) return;
+    if (typeof IntersectionObserver === 'undefined' || !contactRef.current) {
+      setShouldLoadTurnstile(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoadTurnstile(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '400px 0px' }
+    );
+
+    observer.observe(contactRef.current);
+    return () => observer.disconnect();
+  }, [shouldLoadTurnstile]);
 
   const handleSubmit = async (token: string) => {
     try {
@@ -208,7 +242,7 @@ export default function Contact() {
   };
 
   return (
-    <Container id="contact">
+    <Container id="contact" ref={contactRef}>
       <Divider my="xl" />
       <Center mb="xl">
         <Flex direction="column" align="center">
@@ -235,6 +269,8 @@ export default function Contact() {
             form={form}
             setMessageSent={setMessageSent}
             setErrorMessage={setErrorMessage}
+            shouldLoadTurnstile={shouldLoadTurnstile}
+            onInteract={() => setShouldLoadTurnstile(true)}
           />
         </Box>
       </Paper>

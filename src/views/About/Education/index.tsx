@@ -86,7 +86,17 @@ export default function Education() {
           {education.map((item) => (
             <TimelineItem
               key={`education-${item.key}`}
-              bullet={<Image src={item.logo} alt={item.school} w={26} h={26} fit="contain" />}
+              bullet={
+                <Image
+                  src={item.logo}
+                  alt={item.school}
+                  loading="lazy"
+                  decoding="async"
+                  w={26}
+                  h={26}
+                  fit="contain"
+                />
+              }
               title={
                 <Group gap="xs" align="center" wrap="wrap">
                   <Text fw={600} fz="lg">

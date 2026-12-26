@@ -1,7 +1,6 @@
 'use client';
 
 import { createTheme, type CSSVariablesResolver, MantineProvider } from '@mantine/core';
-import AOS from 'aos';
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 
@@ -36,14 +35,6 @@ const cssVariablesResolver: CSSVariablesResolver = () => ({
 
 export default function Providers({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-
-  useEffect(() => {
-    AOS.init({ once: true });
-  }, []);
-
-  useEffect(() => {
-    AOS.refreshHard();
-  }, [pathname]);
 
   useEffect(() => {
     if (

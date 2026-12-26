@@ -17,8 +17,6 @@
     "@mantine/hooks": "9.9.1",
     "@marsidev/react-turnstile": "^1.6.1",
     "@tabler/icons-react": "^3.46.0",
-    "@types/aos": "^3.0.8",
-    "aos": "^2.3.4",
     "embla-carousel": "^8.5.2",
     "embla-carousel-autoplay": "^8.5.2",
     "embla-carousel-react": "^8.5.2",

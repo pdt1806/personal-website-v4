@@ -100,7 +100,15 @@ function PhotographyCard() {
                 style={{ '--tilt': photo.tilt } as CSSProperties}
               >
                 <Box className={classes.photoFrame}>
-                  <Image src={photo.src} alt={photo.location} w="100%" h="100%" fit="cover" />
+                  <Image
+                    src={photo.src}
+                    alt={photo.location}
+                    loading="lazy"
+                    decoding="async"
+                    w="100%"
+                    h="100%"
+                    fit="cover"
+                  />
                 </Box>
                 <Box className={classes.caption}>
                   <Text fw={600} fz="sm" truncate>
@@ -160,7 +168,15 @@ function AnimeCard() {
           {animePosters.map((poster) => (
             <GridCol span={6} key={poster.src}>
               <Box className={classes.animePoster} data-scroll-animate>
-                <Image src={poster.src} alt={poster.title} w="100%" h="100%" fit="cover" />
+                <Image
+                  src={poster.src}
+                  alt={poster.title}
+                  loading="lazy"
+                  decoding="async"
+                  w="100%"
+                  h="100%"
+                  fit="cover"
+                />
                 <Box className={classes.posterScrim}>
                   <Text fz="xs" fw={600} c="white" truncate>
                     {poster.title}
@@ -218,6 +234,8 @@ function SoccerCard() {
           <Image
             src={soccerSpotlight.photo}
             alt={soccerSpotlight.playerName}
+            loading="lazy"
+            decoding="async"
             w="100%"
             h="100%"
             fit="cover"
