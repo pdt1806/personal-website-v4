@@ -29,12 +29,12 @@
   box-sizing: border-box;
   position: relative;
   border-radius: var(--mantine-radius-lg);
-  background-color: var(--mantine-color-bn-blue-6);
+  background-color: var(--mantine-color-bn-blue-8);
   background-size: cover;
   background-position: center;
   border: rem(1px) solid transparent;
   padding: var(--mantine-spacing-xl);
-  flex: 0 0 rem(280px);
+  flex: 0 0 rem(310px);
 
   @media (max-width: $mantine-breakpoint-sm) {
     margin-bottom: var(--mantine-spacing-sm);

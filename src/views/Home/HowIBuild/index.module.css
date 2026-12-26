@@ -1,0 +1,92 @@
+.cardWrapper {
+  --border-fill: 0deg;
+  position: relative;
+  height: 100%;
+  width: 100%;
+  padding: 2px;
+  border-radius: calc(var(--mantine-radius-md) + 2px);
+  background: conic-gradient(
+    from 0deg,
+    var(--mantine-color-bn-blue-6) 0deg var(--border-fill),
+    var(--mantine-color-gray-3) var(--border-fill) 360deg
+  );
+  overflow: hidden;
+  /* box-shadow: var(--mantine-shadow-xs); */
+  transition:
+    --border-fill 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 300ms ease;
+
+  @media (min-width: $mantine-breakpoint-md) and (hover: hover) {
+    &:hover {
+      --border-fill: 360deg;
+      transform: translateY(-6px);
+      box-shadow:
+        0 18px 36px rgba(49, 166, 220, 0.18),
+        0 6px 14px rgba(15, 23, 42, 0.08);
+
+      & .iconWrap {
+        transform: scale(1.08);
+        background-color: var(--mantine-color-bn-blue-6);
+        color: var(--mantine-color-white);
+      }
+
+      & .title {
+        color: var(--mantine-color-bn-blue-7);
+      }
+    }
+  }
+
+  @media (max-width: 61.99375em) {
+    &[data-in-view='true'] {
+      --border-fill: 360deg;
+      transform: translateY(-6px);
+      box-shadow:
+        0 18px 36px rgba(49, 166, 220, 0.18),
+        0 6px 14px rgba(15, 23, 42, 0.08);
+
+      & .iconWrap {
+        transform: scale(1.08);
+        background-color: var(--mantine-color-bn-blue-6);
+        color: var(--mantine-color-white);
+      }
+
+      & .title {
+        color: var(--mantine-color-bn-blue-7);
+      }
+    }
+  }
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  background-color: #ffffff;
+}
+
+.iconWrap {
+  width: rem(52px);
+  height: rem(52px);
+  border-radius: var(--mantine-radius-md);
+  background-color: var(--mantine-color-bn-blue-0);
+  color: var(--mantine-color-bn-blue-6);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 260ms ease,
+    color 260ms ease;
+}
+
+.title {
+  transition: color 240ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardWrapper,
+  .iconWrap,
+  .title {
+    transition: none;
+  }
+}

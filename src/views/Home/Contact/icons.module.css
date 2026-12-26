@@ -11,3 +11,20 @@
 .description {
   color: var(--mantine-color-white);
 }
+
+.copyButton {
+  color: rgba(255, 255, 255, 0.85);
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+    color: var(--mantine-color-white);
+  }
+
+  &[data-copied] {
+    background-color: rgba(255, 255, 255, 0.22);
+    color: var(--mantine-color-white);
+  }
+}

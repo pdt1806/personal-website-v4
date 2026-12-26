@@ -1,6 +1,7 @@
 'use client';
 
 /* eslint-disable react/no-unescaped-entities */
+import SectionTitle from '@/components/SectionTitle';
 import {
   Alert,
   Anchor,
@@ -15,7 +16,6 @@ import {
   Text,
   TextInput,
   Textarea,
-  Title,
 } from '@mantine/core';
 import { isEmail, isNotEmpty, useForm } from '@mantine/form';
 import { Turnstile, TurnstileInstance } from '@marsidev/react-turnstile';
@@ -100,7 +100,7 @@ function ContactForm({
       />
       <Box mt="md">
         <Turnstile
-          siteKey={TURNSTILE_SITE_KEY || ""}
+          siteKey={TURNSTILE_SITE_KEY || ''}
           ref={turnstileRef}
           onSuccess={(token) => setTurnstileToken(token)}
           onExpire={() => setTurnstileToken(null)}
@@ -113,7 +113,11 @@ function ContactForm({
         <Anchor
           href="https://www.cloudflare.com/en-gb/turnstile-privacy-policy/"
           fz="xs"
-          c="bn-blue"
+          c="bn-blue.8"
+          underline="always"
+          style={{ cursor: 'pointer' }}
+          target="_blank"
+          rel="noopener noreferrer"
         >
           Cloudflare's Turnstile Privacy Addendum
         </Anchor>{' '}
@@ -123,7 +127,7 @@ function ContactForm({
           type="submit"
           disabled={isDisabled || !turnstileToken}
           loading={messageSending}
-          color="bn-blue"
+          color="bn-blue.8"
         >
           Send message
         </Button>
@@ -208,12 +212,11 @@ export default function Contact() {
       <Divider my="xl" />
       <Center mb="xl">
         <Flex direction="column" align="center">
-          <Title order={1} ta="center">
-            Interested in collaborating with me?
-          </Title>
-          <Text c="dimmed" mt="md" ta="center">
-            I'm always open to new opportunities and collaborations. Feel free to contact me!
-          </Text>
+          <SectionTitle
+            title="Let's Have a Chat"
+            description="I'm always open to new opportunities and collaborations."
+            center
+          />
         </Flex>
       </Center>
       <Paper shadow="md" radius="lg">

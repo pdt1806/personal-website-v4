@@ -7,6 +7,7 @@ const nextConfig = {
   experimental: {
     optimizePackageImports: ['@mantine/core', '@mantine/hooks'],
   },
+  allowedDevOrigins: ['192.168.1.20', '*.local'],
 };
 
 export default nextConfig;

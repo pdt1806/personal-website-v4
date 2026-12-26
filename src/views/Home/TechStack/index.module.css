@@ -1,0 +1,98 @@
+.row {
+  border-radius: var(--mantine-radius-md);
+
+  @media (min-width: $mantine-breakpoint-md) and (hover: hover) {
+    &:hover {
+      & .categoryTitle {
+        color: var(--mantine-color-bn-blue-6);
+        transform: translateX(4px);
+
+        &::before {
+          transform: scaleY(1);
+        }
+      }
+    }
+  }
+
+  @media (max-width: 61.99375em) {
+    &[data-in-view='true'] {
+      & .categoryTitle {
+        color: var(--mantine-color-bn-blue-6);
+        transform: translateX(4px);
+
+        &::before {
+          transform: scaleY(1);
+        }
+      }
+    }
+  }
+}
+
+.categoryTitle {
+  position: relative;
+  padding-left: rem(12px);
+  transition:
+    color 220ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: rem(3px);
+    bottom: rem(3px);
+    width: rem(3px);
+    border-radius: 999px;
+    background-color: var(--mantine-color-bn-blue-6);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.itemsGroup {
+  @media (min-width: $mantine-breakpoint-md) and (hover: hover) {
+    &:has(.techItem:hover) .techItem:not(:hover) {
+      opacity: 0.48;
+    }
+  }
+}
+
+.techItem {
+  padding: rem(6px) rem(10px);
+  border-radius: var(--mantine-radius-md);
+  border: 1px solid transparent;
+  cursor: default;
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    opacity 200ms ease;
+
+  @media (min-width: $mantine-breakpoint-md) and (hover: hover) {
+    &:hover {
+      transform: translateY(-2px);
+      background-color: var(--mantine-color-bn-blue-0);
+      border-color: var(--mantine-color-bn-blue-2);
+
+      & .techIcon {
+        transform: scale(1.14) rotate(-4deg);
+      }
+    }
+  }
+}
+
+.techIcon {
+  width: rem(26px);
+  height: max-content;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .categoryTitle,
+  .categoryTitle::before,
+  .techItem,
+  .techIcon {
+    transition: none;
+  }
+}
